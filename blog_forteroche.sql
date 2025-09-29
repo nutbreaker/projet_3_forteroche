@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS `article` (
   `id_user` int(11) NOT NULL,
   `title` varchar(255) NOT NULL,
   `content` text NOT NULL,
+  `vue` int(11),
   `date_creation` datetime NOT NULL,
   `date_update` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
