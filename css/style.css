@@ -21,6 +21,8 @@
     --quoteColor: #c5cbe4;
     --commentPaleColor: #99a140;
     --commentColor: #255E33;
+    --trEvenColor: #efe1ba;
+    --trOddColor: #99a140;
 }
 
 /**
@@ -335,6 +337,39 @@ a.info {
 .articleLine > div {
     padding: 20px;
     border: 1px solid var(--backgroundColor);
+}
+
+/**
+    Monitoring
+*/
+.monitoringArticle {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.monitoringArticle th {
+    padding: 1em;
+    background-color: var(--headerColor);
+}
+
+.monitoringArticle td {
+    padding: 1em;
+    border: 1px solid var(--backgroundColor);
+    background-color: var(--headerColor);
+}
+
+.monitoringArticle td:nth-child(n+2) {
+    text-align: center;
+}
+
+.monitoringArticle tr:nth-child(even) td {
+    background-color: var(--trEvenColor);
+}
+
+.monitoringArticle tr:nth-child(odd) td {
+    background-color: var(--trOddColor);
 }
 
 /** 

@@ -26,6 +26,35 @@ class AdminController {
     }
 
     /**
+     * Affiche la page de moniroting.
+     * @return void
+     */
+    public function showMonitoring(): void
+    {
+        // On vérifie que l'utilisateur est connecté.
+        $this->checkIfUserIsConnected();
+
+        // On récupère les articles et commentaires.
+        $articleManager = new ArticleManager();
+        $articles = $articleManager->getAllArticles();
+        $commentManager = new CommentManager();
+        $commentsCount = [];
+
+        foreach ($articles as $article) {
+            $commentsCount[$article->getId()] = count(
+                $commentManager->getAllCommentsByArticleId($article->getId())
+            );
+        }
+
+        // On affiche la page d'administration.
+        $view = new View("Administration");
+        $view->render("monitoring", [
+            'articles' => $articles,
+            'commentsCount' => $commentsCount,
+        ]);
+    }
+
+    /**
      * Vérifie que l'utilisateur est connecté.
      * @return void
      */

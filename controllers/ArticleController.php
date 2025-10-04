@@ -36,6 +36,11 @@ class ArticleController
 
         $view = new View($article->getTitle());
         $view->render("detailArticle", ['article' => $article, 'comments' => $comments]);
+
+        // Met à jour le nombre de vues de l'article demandé.
+        $articleManager->updateArticleVue($article);
+        // Limite la mise à jour des vues d'un article à 1 par seconde.
+        sleep(1);
     }
 
     /**

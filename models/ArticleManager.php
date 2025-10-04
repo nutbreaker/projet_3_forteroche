@@ -83,6 +83,20 @@ class ArticleManager extends AbstractEntityManager
     }
 
     /**
+     * Modifie le nombre de vues d'un article.
+     * @param Article $article : l'article à modifier.
+     * @return void
+     */
+    public function updateArticleVue(Article $article) : void
+    {
+        $sql = "UPDATE article SET vue = :vue WHERE id = :id";
+        $this->db->query($sql, [
+            'vue' => $article->getVue() + 1,
+            'id' => $article->getId()
+        ]);
+    }
+
+    /**
      * Supprime un article.
      * @param int $id : l'id de l'article à supprimer.
      * @return void

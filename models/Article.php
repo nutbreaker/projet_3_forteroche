@@ -11,6 +11,7 @@
     private string $content = "";
     private ?DateTime $dateCreation = null;
     private ?DateTime $dateUpdate = null;  
+    private int $vue = 0;  
 
     /**
      * Setter pour l'id de l'utilisateur. 
@@ -126,5 +127,24 @@
     public function getDateUpdate() : ?DateTime 
     {
         return $this->dateUpdate;
+    }
+
+    /**
+     * Vue setter.
+     * 
+     * @param int $vue number views of an article
+     * 
+     */
+    public function setVue(int $vue) : void {
+        $this->vue = $vue;
+    }
+
+    /**
+     * Vue getter.
+     * 
+     * @return int the number views of an article
+     */
+    public function getVue() : int {
+        return $this->vue;
     }
  }
