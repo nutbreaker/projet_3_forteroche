@@ -87,4 +87,60 @@ class Utils {
         return $_REQUEST[$variableName] ?? $defaultValue;
     }
 
+    /**
+     * Crée l'URL permettant d'ordonner une colonne.
+     *
+     * Si l'URL à la colonne à ordonner contient asc, l'url créée contiendra desc afin d'échanger l'ordre.
+     *
+     * @param string $action la route
+     * @param string $column la colonne à ordonner
+     *
+     * @return string URL avec la direction
+     */
+    public static function orderBy(string $action, string $column) : string
+    {
+        $url = "index.php?action=$action&column=$column&direction=";
+
+        $url .= str_contains($_SERVER["QUERY_STRING"], $column) && str_contains($_SERVER["QUERY_STRING"], "asc") ? "desc": "asc";
+
+        return $url;
+    }
+
+    /**
+     * Retourne la signe de direction en fonction de la column et la direction.
+     *
+     * Si propriété column ou direction est vide on retournera les signes asc et desc. De même si la colonne ne correspond pas à la celle contenue dans la requête GET.
+     *
+     * @param string $column la colonne
+     *
+     * @return string le signe de direction
+     */
+    public static function orderDirectionSign($column) : string
+    {
+        $asc = "&#x25b4;";
+        $desc ="&#x25be;";
+
+        if (
+            empty($_GET["column"]) ||
+            $_GET["column"] !== $column ||
+            empty($_GET["direction"])
+        ) return $asc.$desc;
+
+        if($_GET["direction"] === "asc") return $asc;
+
+        return $desc;
+    }
+
+    /**
+     * Helper permettant vérifier si la colonne est sélectionnée.
+     *
+     * @param string $column la colonne à vérifier
+     *
+     * @return string 'selected' si sélectionné chaîne vide sinon
+     */
+    public static function selected($column) : string
+    {
+        return !empty($_GET["column"]) && $_GET["column"] === $column ? "selected" : "";
+    }
+
 }

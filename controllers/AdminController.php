@@ -46,6 +46,33 @@ class AdminController {
             );
         }
 
+        usort($articles, function ($articleA, $articleB) use($commentsCount) {
+            if(empty($_GET['column']) || empty($_GET['direction'])) return 0;
+
+            // Order by vue
+            if($_GET['column'] === 'vue') {
+                return $_GET['direction']=== 'asc' ?
+                    $articleA->getVue() <=> $articleB->getVue() :
+                    $articleB->getVue() <=> $articleA->getVue();
+            }
+
+            // Order by date
+            if($_GET['column'] === 'date') {
+                return $_GET['direction']=== 'asc' ?
+                    $articleA->getDateCreation() <=> $articleB->getDateCreation() :
+                    $articleB->getDateCreation() <=> $articleA->getDateCreation();
+            }
+
+            // Order by comments
+            if($_GET['column'] === 'comments') {
+                return $_GET['direction']=== 'asc' ?
+                    $commentsCount[$articleA->getId()] <=> $commentsCount[$articleB->getId()] :
+                    $commentsCount[$articleB->getId()] <=> $commentsCount[$articleA->getId()];
+            }
+
+            return 0;
+        });
+
         // On affiche la page d'administration.
         $view = new View("Administration");
         $view->render("monitoring", [

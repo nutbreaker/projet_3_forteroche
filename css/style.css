@@ -23,6 +23,8 @@
     --commentColor: #255E33;
     --trEvenColor: #efe1ba;
     --trOddColor: #99a140;
+    --tableHeader: #d79922;
+    --tableHeaderSelected: #255E33;
 }
 
 /**
@@ -351,13 +353,17 @@ a.info {
 
 .monitoringArticle th {
     padding: 1em;
-    background-color: var(--headerColor);
+    background-color: var(--tableHeader);
 }
+
+th.selected {
+    background-color: var(--tableHeaderSelected);
+}
+
 
 .monitoringArticle td {
     padding: 1em;
     border: 1px solid var(--backgroundColor);
-    background-color: var(--headerColor);
 }
 
 .monitoringArticle td:nth-child(n+2) {
