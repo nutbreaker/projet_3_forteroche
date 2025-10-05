@@ -6,7 +6,11 @@
  */
 ?>
 
-<h2>Monitoring des articles</h2>
+<div class="content-header">
+    <h2>Monitoring des articles</h2>
+
+    <?php require_once 'adminMenu.php'; ?>
+</div>
 
 <table class="monitoringArticle">
     <tr>
@@ -32,5 +36,3 @@
         </tr>
     <?php } ?>
 </table>
-
-<a class="submit" href="index.php?action=admin">Edition des articles</a>

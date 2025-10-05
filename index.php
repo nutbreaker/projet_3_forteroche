@@ -79,6 +79,11 @@ try {
             $adminController->deleteArticle();
             break;
 
+        case 'deleteArticleComment':
+            $adminController = new AdminController();
+            $adminController->deleteArticleComment();
+            break;
+
         default:
             throw new Exception("La page demandée n'existe pas.");
     }

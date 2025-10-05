@@ -5,7 +5,11 @@
      */
 ?>
 
-<h2>Edition des articles</h2>
+<div class="content-header">
+    <h2>Edition des articles</h2>
+
+    <?php require_once 'adminMenu.php'; ?>
+</div>
 
 <div class="adminArticle">
     <?php foreach ($articles as $article) { ?>
@@ -16,9 +20,4 @@
             <div><a class="submit" href="index.php?action=deleteArticle&id=<?= $article->getId() ?>" <?= Utils::askConfirmation("Êtes-vous sûr de vouloir supprimer cet article ?") ?> >Supprimer</a></div>
         </div>
     <?php } ?>
-</div>
-
-<div>
-    <a class="submit" href="index.php?action=showUpdateArticleForm">Ajouter un article</a>
-    <a class="submit" href="index.php?action=monitoring">Monitoring</a>
 </div>

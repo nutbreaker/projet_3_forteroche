@@ -66,4 +66,45 @@ class CommentManager extends AbstractEntityManager
         return $result->rowCount() > 0;
     }
 
+    /**
+     * Récupère une liste paginée des commentaires pour un article donné.
+     *
+     * @param int $idArticle identifiant de l'article
+     * @param int $limitPerPage limite de commentaire par page
+     * @param int $page la page à afficher
+     *
+     * @return array la liste des commentaires paginées
+     */
+    public function getPaginatedCommentsByArticleId(int $idArticle, int $limitPerPage, int $page) : array
+    {
+        if ($limitPerPage === -1) {
+            return $this-> getAllCommentsByArticleId($idArticle);
+        }
+
+        $sql = "SELECT * FROM comment WHERE id_article = :idArticle LIMIT :limitPerPage OFFSET :page ";
+
+        $result = $this->db->getPDO()->prepare($sql);
+        $result->bindValue(':idArticle', $idArticle, PDO::PARAM_INT);
+        $result->bindValue(':limitPerPage', $limitPerPage, PDO::PARAM_INT);
+        $result->bindValue(':page', $page, PDO::PARAM_INT);
+        $result->execute();
+
+        return $result->fetchAll(PDO::FETCH_CLASS, "Comment");
+    }
+
+    /**
+     * Récupère le nombre de commentaires pour un article donné.
+     *
+     * @param int $idArticle identifiant de l'article
+     *
+     * @return int le nombre de commentaire
+     */
+    public function getCountComments(int $idArticle) : int
+    {
+        $sql = "SELECT COUNT(1) FROM comment WHERE id_article = :idArticle";
+        $result = $this->db->query($sql, ['idArticle' => $idArticle]);
+
+        return $result->fetchColumn();
+    }
+
 }

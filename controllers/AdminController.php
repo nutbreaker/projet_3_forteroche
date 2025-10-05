@@ -160,22 +160,35 @@ class AdminController {
     {
         $this->checkIfUserIsConnected();
 
-        // On récupère l'id de l'article s'il existe.
         $id = Utils::request("id", -1);
+        $maxPerPage = 5;
+        $page = isset($_GET['page']) && is_numeric($_GET['page']) ? $_GET['page'] : 1;
+        $currentPage = ($page -1) * $maxPerPage;
 
-        // On récupère l'article associé.
         $articleManager = new ArticleManager();
         $article = $articleManager->getArticleById($id);
 
-        // Si l'article n'existe pas, on en crée un vide. 
         if (!$article) {
             $article = new Article();
         }
 
-        // On affiche la page de modification de l'article.
+        $commentManager = new CommentManager();
+        $comments = $commentManager
+            ->getPaginatedCommentsByArticleId(
+                $article->getId(),
+                $maxPerPage,
+                $currentPage
+        );
+        $commentsCount = $commentManager->getCountComments($article->getId());
+
+        $totalPages = ceil($commentsCount / $maxPerPage);
+
         $view = new View("Edition d'un article");
         $view->render("updateArticleForm", [
-            'article' => $article
+            'article' => $article,
+            'comments' => $comments,
+            'page' => $page,
+            'totalPages' => $totalPages
         ]);
     }
 
@@ -231,5 +244,29 @@ class AdminController {
        
         // On redirige vers la page d'administration.
         Utils::redirect("admin");
+    }
+
+    /**
+     * Suppression d'un commentaire d'un article.
+     *
+     * @return void
+     */
+    public function deleteArticleComment() : void
+    {
+        $this->checkIfUserIsConnected();
+
+        $id = Utils::request("id", -1);
+        $commentId = Utils::request("commentId", -1);
+        $page = Utils::request("page", 1);
+
+        // On supprime le commentaire.
+        $commentManager = new CommentManager();
+        $commentManager->deleteComment(new Comment(["id" => $commentId]));
+
+        // On redirige vers la page d'administration.
+        Utils::redirect("showUpdateArticleForm", [
+            "id" => $id ,
+            "page" => $page
+        ]);
     }
 }

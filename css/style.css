@@ -311,6 +311,28 @@ a.info {
  * Partie admin
  */ 
 
+ .content-header {
+    width: 100%;
+    display: flex;
+    gap: 1em;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1em;
+ }
+
+ .content-header h2 {
+    width: unset;
+    margin: 0;
+ }
+
+ .admin-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+    margin-left: auto;
+ }
+
 .adminArticle {
     margin-bottom: 20px;
     background-color: var(--commentPaleColor);
@@ -339,6 +361,44 @@ a.info {
 .articleLine > div {
     padding: 20px;
     border: 1px solid var(--backgroundColor);
+}
+
+.admin-comments {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.admin-comments th {
+    padding: 1em;
+    background-color: var(--tableHeader);
+}
+
+.admin-comments td {
+    padding: 1em;
+    border: 1px solid var(--backgroundColor);
+}
+
+.admin-comments th:nth-child(2) {
+    width: 70%;
+}
+
+.admin-comments tr:nth-child(even) td {
+    background-color: var(--trEvenColor);
+}
+
+.admin-comments tr:nth-child(odd) td {
+    background-color: var(--trOddColor);
+}
+
+.pagination {
+    align-self: end;
+}
+
+.pagination span {
+  margin-left: 1em;
+  font-weight: bold;
 }
 
 /**
